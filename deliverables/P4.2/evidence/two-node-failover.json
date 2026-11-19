@@ -1,0 +1,25 @@
+{
+  "test": "two-node localhost failover",
+  "scope": "synthetic HTTP demo only; not the Hyperswitch application",
+  "bind_address": "127.0.0.1",
+  "initial_request": {
+    "node": "node-a",
+    "accepted": true,
+    "test_id": "SYNTHETIC-001"
+  },
+  "injected_failure": "node-a stopped",
+  "recovery_request": {
+    "node": "node-b",
+    "accepted": true,
+    "test_id": "SYNTHETIC-002"
+  },
+  "recovery_time_ms": 1008.133,
+  "impact_tolerance_seconds": 5.0,
+  "within_demo_tolerance": true,
+  "result": "PASS",
+  "limitations": [
+    "in-memory mock nodes; no durable transaction state",
+    "no load, persistence, duplicate submission, or real payment processing",
+    "demo tolerance is an illustrative test threshold, not an approved MedPay target"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "clients": 5000,
+  "duration_minutes": 60,
+  "transaction_volume_pct": 10,
+  "countries": 2,
+  "financial_impact_eur": 100000,
+  "major_signals_required": 2
+}

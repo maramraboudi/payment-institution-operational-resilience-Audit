@@ -1,5 +1,7 @@
 # Initial assessment — Hyperswitch payment application
 
+> **Scope distinction:** This is a separate, historical source/configuration review of the pinned upstream Hyperswitch project, not an assessment of fictional MedPay and not the DORA gap baseline for the P4.2 case study. The P4.2 deliverables are in `deliverables/P4.2/`. Do not use this document as evidence that MedPay has or lacks a control.
+
 **Review date:** 2026-11-19  
 **Status:** Initial static and configuration review; runtime validation incomplete  
 **Application revision:** juspay/hyperswitch at 61bc8776f181a9ab0d72b3226f90f7e3423598dd  
@@ -19,7 +21,7 @@ Included source: backend/API and development Compose configuration in the Hypers
 
 Evidence reviewed includes app/hyperswitch/docker-compose.yml, app/hyperswitch/config/docker_compose.toml, source under app/hyperswitch/crates/router/src/, the Control Center package.json/package-lock.json, CI workflow definitions, and upstream documentation images. The dashboard screenshots in evidence/screenshots/ are upstream Playwright baseline images, not screenshots of a locally running application. Captions and provenance are in evidence/screenshots/README.md.
 
-The original operational-resilience case-study brief was not used as an authoritative control checklist for this first pass. Map the final evidence and tests to its exact requirements before completing the project report.
+This first-pass technical review did not use the operational-resilience case-study brief as its control checklist. The separate P4.2 deliverable pack now maps the brief to explicit assumptions, requirements, synthetic evidence, and open validation gates.
 
 ## Findings
 

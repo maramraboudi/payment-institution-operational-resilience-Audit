@@ -1,0 +1,48 @@
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: audit/tools/Dockerfile
+    command: ["python", "api.py"]
+    environment:
+      P42_CONTAINER: "1"
+      P42_DATA_DIR: /tmp/p42-data
+    expose:
+      - "5000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=2)"
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - lab
+
+  dashboard:
+    build:
+      context: ../..
+      dockerfile: audit/tools/Dockerfile
+    command:
+      - streamlit
+      - run
+      - streamlit_app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+    environment:
+      P42_API_URL: http://api:5000
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - lab
+    ports:
+      - "127.0.0.1:8501:8501"
+
+networks:
+  lab:
+    internal: true

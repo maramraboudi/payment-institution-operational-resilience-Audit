@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="510" viewBox="0 0 1180 510" role="img" aria-labelledby="title desc">
+  <title id="title">MedPay operational resilience 12-month roadmap</title>
+  <desc id="desc">Illustrative Gantt chart with twelve workstreams across months one to twelve after project authorization.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #172b4d; }
+    .title { font-size: 22px; font-weight: 700; }
+    .note { font-size: 12px; fill: #52657a; }
+    .label { font-size: 12px; }
+    .month { font-size: 11px; fill: #52657a; }
+    .grid { stroke: #d7e0e8; stroke-width: 1; }
+    .bar { fill: #167d8d; }
+    .critical { fill: #c65a43; }
+    .assurance { fill: #5967a7; }
+  </style>
+  <text x="24" y="34" class="title">MedPay operational resilience roadmap</text>
+  <text x="24" y="55" class="note">Illustrative relative schedule: Month 1 begins after board sponsorship; confirm dates and dependencies before approval.</text>
+  <g transform="translate(330,80)">
+    <g>
+      <text x="20" y="0" text-anchor="middle" class="month">M1</text>
+      <text x="88" y="0" text-anchor="middle" class="month">M2</text>
+      <text x="156" y="0" text-anchor="middle" class="month">M3</text>
+      <text x="224" y="0" text-anchor="middle" class="month">M4</text>
+      <text x="292" y="0" text-anchor="middle" class="month">M5</text>
+      <text x="360" y="0" text-anchor="middle" class="month">M6</text>
+      <text x="428" y="0" text-anchor="middle" class="month">M7</text>
+      <text x="496" y="0" text-anchor="middle" class="month">M8</text>
+      <text x="564" y="0" text-anchor="middle" class="month">M9</text>
+      <text x="632" y="0" text-anchor="middle" class="month">M10</text>
+      <text x="700" y="0" text-anchor="middle" class="month">M11</text>
+      <text x="768" y="0" text-anchor="middle" class="month">M12</text>
+    </g>
+    <g class="grid">
+      <path d="M -14 10 V 410 M 54 10 V 410 M 122 10 V 410 M 190 10 V 410 M 258 10 V 410 M 326 10 V 410 M 394 10 V 410 M 462 10 V 410 M 530 10 V 410 M 598 10 V 410 M 666 10 V 410 M 734 10 V 410 M 802 10 V 410"/>
+    </g>
+  </g>
+  <g class="label">
+    <text x="24" y="108">Governance and owners</text>
+    <text x="24" y="140">Scope, BIA, functions &amp; tolerances</text>
+    <text x="24" y="172">ICT dependency mapping</text>
+    <text x="24" y="204">DORA supplier register</text>
+    <text x="24" y="236">Concentration and exit plans</text>
+    <text x="24" y="268">Critical contract remediation</text>
+    <text x="24" y="300">Incident/reporting workflow</text>
+    <text x="24" y="332">Recovery and backup alignment</text>
+    <text x="24" y="364">Resilience exercises</text>
+    <text x="24" y="396">Independent assurance</text>
+    <text x="24" y="428">Board review / next-year plan</text>
+  </g>
+  <g transform="translate(330,80)">
+    <rect x="-10" y="20" width="68" height="18" rx="4" class="critical"/>
+    <rect x="-10" y="52" width="136" height="18" rx="4" class="critical"/>
+    <rect x="58" y="84" width="136" height="18" rx="4" class="bar"/>
+    <rect x="58" y="116" width="204" height="18" rx="4" class="critical"/>
+    <rect x="126" y="148" width="204" height="18" rx="4" class="critical"/>
+    <rect x="126" y="180" width="340" height="18" rx="4" class="bar"/>
+    <rect x="126" y="212" width="204" height="18" rx="4" class="critical"/>
+    <rect x="194" y="244" width="272" height="18" rx="4" class="bar"/>
+    <rect x="330" y="276" width="272" height="18" rx="4" class="critical"/>
+    <rect x="602" y="308" width="136" height="18" rx="4" class="assurance"/>
+    <rect x="738" y="340" width="68" height="18" rx="4" class="assurance"/>
+  </g>
+  <g transform="translate(24,470)" class="note">
+    <rect x="0" y="-10" width="14" height="14" rx="3" class="critical"/>
+    <text x="21" y="1">Critical priority</text>
+    <rect x="146" y="-10" width="14" height="14" rx="3" class="bar"/>
+    <text x="167" y="1">High priority</text>
+    <rect x="280" y="-10" width="14" height="14" rx="3" class="assurance"/>
+    <text x="301" y="1">Assurance / governance</text>
+  </g>
+</svg>

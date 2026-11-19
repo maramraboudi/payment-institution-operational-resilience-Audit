@@ -1,0 +1,38 @@
+[
+  {
+    "incident_id": "SYN-INC-001",
+    "critical_function": "instant_payments",
+    "impact_tolerance_minutes": 2,
+    "duration_minutes": 3,
+    "impacted_clients": 350,
+    "transaction_volume_pct": 2.5,
+    "countries_affected": 1,
+    "financial_impact_eur": 12000,
+    "data_confidentiality_impact": false,
+    "data_integrity_impact": false
+  },
+  {
+    "incident_id": "SYN-INC-002",
+    "critical_function": "card_authorization",
+    "impact_tolerance_minutes": 15,
+    "duration_minutes": 75,
+    "impacted_clients": 12000,
+    "transaction_volume_pct": 18,
+    "countries_affected": 3,
+    "financial_impact_eur": 250000,
+    "data_confidentiality_impact": false,
+    "data_integrity_impact": false
+  },
+  {
+    "incident_id": "SYN-INC-003",
+    "critical_function": "merchant_portal",
+    "impact_tolerance_minutes": 480,
+    "duration_minutes": 20,
+    "impacted_clients": 90,
+    "transaction_volume_pct": 0,
+    "countries_affected": 1,
+    "financial_impact_eur": 200,
+    "data_confidentiality_impact": true,
+    "data_integrity_impact": false
+  }
+]

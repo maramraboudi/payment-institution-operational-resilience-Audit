@@ -1,29 +1,25 @@
-# Payment Institution Operational Resilience Audit
+# P4.2 Operational Resilience — Payment Institution
 
-Working audit repository for the Hyperswitch payment application and its web Control Center. Application source is pinned as Git submodules; audit materials and evidence live in audit/.
+This repository contains the deliverables for the supplied P4.2 case study on a fictional payment institution, MedPay. All operating data, suppliers, thresholds, and lab results are illustrative. Start with the [deliverable pack](deliverables/P4.2/README.md) and [main report](deliverables/P4.2/main-report.md).
 
-## Contents
+## Deliverable map
 
-- app/hyperswitch — backend, APIs, and Docker Compose stack.
-- app/hyperswitch-control-center — browser dashboard source and Playwright visual baselines.
-- audit/assessment.md — initial evidence-based security and operational-resilience assessment.
-- audit/findings.csv — finding register for report preparation.
-- audit/tool-results.md — commands, results, and limits.
-- audit/evidence/ — upstream architecture images and explicitly labelled upstream UI screenshots.
+- D1–D4 report, assumptions and roadmap: `deliverables/P4.2/`
+- D3 operational procedures: `deliverables/P4.2/operations/`
+- D5 11-slide briefing draft: `deliverables/P4.2/board-briefing.md`
+- DT lab CLI, synthetic register and incident cases: `audit/tools/`
+- Recorded technical outputs and lab log: `deliverables/P4.2/evidence/` and `deliverables/P4.2/lab-log.md`
 
-## Reproducibility
+Reproduction commands and manual completion gates are in `deliverables/P4.2/README.md`. The local failover demo binds only to `127.0.0.1`; no live service or external network is tested.
 
-The submodules are pinned to commits 61bc8776f181a9ab0d72b3226f90f7e3423598dd (Hyperswitch) and 2bd5ac466d44b3f13889fab6a1908458a9476d4e (Control Center). Clone with:
+The optional dashboard uses Pandas for analysis, a Flask API, and a read-only Streamlit interface. Run it locally or with the loopback-only, internal-network Docker Compose setup documented in the deliverable pack.
 
-    git clone --recurse-submodules https://github.com/maramraboudi/payment-institution-operational-resilience-Audit.git
+## Separate upstream source review
 
-On Windows, enable long paths for the clone if checkout reports Filename too long:
+The `audit/` root also retains an earlier point-in-time code/configuration review of the pinned Hyperswitch and Control Center submodules. It is not evidence about the fictional MedPay institution and is not the P4.2 DORA gap baseline. The submodules are pinned at `61bc8776f181a9ab0d72b3226f90f7e3423598dd` and `2bd5ac466d44b3f13889fab6a1908458a9476d4e`; initialize them with:
 
-    git config --global core.longpaths true
-    git submodule update --init --recursive
+```powershell
+git submodule update --init --recursive
+```
 
-The upstream standard stack uses Docker Compose and serves the Control Center at http://localhost:9000. See audit/tool-results.md for the observed environment limitation during this review. Do not expose the upstream development Compose stack to an untrusted network; it contains development credentials and host-published service ports.
-
-## Scope note
-
-This repository is an independent, point-in-time review of upstream open-source code. It is not a certification, penetration test, PCI DSS assessment, or proof of production resilience. Review the assessment scope and limitations before relying on it.
+Do not expose an upstream development Compose stack to an untrusted network; its configuration contains development credentials and published service ports. The repository's source-review scope and limitations are in [audit/assessment.md](audit/assessment.md).

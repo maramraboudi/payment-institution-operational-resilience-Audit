@@ -1,0 +1,12 @@
+.git
+.gitmodules
+.venv
+__pycache__
+*.py[cod]
+*.sqlite
+*.sqlite3
+*.db
+deliverables
+app
+audit/evidence
+audit/tests
