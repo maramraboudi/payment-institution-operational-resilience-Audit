@@ -1,0 +1,12 @@
+ID,Assumption,Value used,Reason / limitation,Owner to validate
+A-01,MedPay and operational data are fictitious,"All data in this pack is synthetic","Required by the case brief; no real institution evidence supplied","Project lead / lecturer"
+A-02,EU-scope entity will provide payment services through an EU subsidiary,"Assumed in scope","Legal entity and authorization details not supplied","Compliance / Legal"
+A-03,Impact tolerances,"Card 15 min; instant payments 2 min; clearing/settlement 4 h; portal 8 h","Illustrative customer/market harm thresholds; validate using BIA, scheme cut-offs and stakeholder analysis","Board / service owners"
+A-04,Recovery objectives,"Within tolerance with margin; RPO 0 accepted financial instructions","Proposed design target, not measured capability","COO / CIO"
+A-05,Capacity recovery thresholds,"95% cards, 99% instant payments by tolerance; 90% portal access","Synthetic service outcome measures; baseline methodology must be approved","Service owners"
+A-06,Incident classification thresholds,"5,000 clients; 60 min; 10% transaction volume; 2 countries; EUR 100,000; two signals","Training-only triage values; not legal thresholds or complete DORA classification","Incident owner / Compliance"
+A-07,Supplier inventory and contract details,"Eight synthetic provider-service dependencies","Data exists only to exercise the tooling and is not MedPay evidence","Procurement / ICT risk"
+A-08,Supplier concentration triggers,"Top provider >=80%; substitution > tolerance; exit plan not documented","Internal screening rules for the lab only; not prescribed by DORA","Third-party risk owner"
+A-09,Two-node demo threshold,"5 seconds","Illustrative local test comparator, not an approved service tolerance","Service owner"
+A-10,Existing BC plans and ISO/IEC 27001 certification,"As stated in the supplied case brief","Scope, statement of applicability, certification validity and operating evidence unavailable","CISO / BCP lead"
+A-11,No manual or external execution authorized,"No live tests, supplier contact, external submission, or learning-platform upload","User requested permission for manual steps; these actions require explicit authorization and suitable environment","Project lead"

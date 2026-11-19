@@ -1,6 +1,8 @@
-# Tools, checks, and execution record
+# Historical upstream source-review tools, checks, and execution record
 
 **Date:** 2026-11-19 · **Pinned revisions:** see assessment.md.
+
+This log records the separate Hyperswitch source-review session. It is not the P4.2 MedPay lab record; see `deliverables/P4.2/lab-log.md` for the synthetic technical exercises.
 
 ## Completed
 

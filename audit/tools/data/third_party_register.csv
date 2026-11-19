@@ -1,0 +1,9 @@
+provider_id,provider_name,service,critical_function,criticality,transaction_share_pct,substitutability_hours,exit_strategy_status,contract_reference,contract_start,contract_expiry,notice_period_days,home_jurisdiction,subprocessor,data_location
+P-001,MedCrypt HSM Services,Key management,card_authorization,critical,85,72,untested,SYN-CTR-001,2025-01-01,2027-12-31,90,EU,SecureCloud EU,EU
+P-002,Backup HSM Cooperative,Key management,card_authorization,critical,15,24,documented,SYN-CTR-002,2025-07-01,2027-06-30,60,EU,none,EU
+P-003,InstantRoute Networks,Payment network,instant_payments,critical,92,48,documented,SYN-CTR-003,2025-04-01,2028-03-31,120,EU,CarrierGroup,EU
+P-004,RegionalNet Backup,Payment network,instant_payments,critical,8,12,untested,SYN-CTR-004,2025-10-01,2027-09-30,60,EU,none,EU
+P-005,CloudScore Europe,Fraud scoring,card_authorization,critical,65,24,untested,SYN-CTR-005,2025-06-01,2028-05-31,90,EU,CloudHost EU,EU
+P-006,OpenScore Fallback,Fraud scoring,card_authorization,critical,35,12,documented,SYN-CTR-006,2025-12-01,2027-11-30,60,EU,none,EU
+P-007,ClearSettle Services,Clearing and settlement,clearing_settlement,critical,100,96,missing,SYN-CTR-007,2025-02-01,2028-01-31,180,EU,CloudHost EU,EU
+P-008,MerchantCloud Portal,Merchant portal,merchant_portal,important,100,24,documented,SYN-CTR-008,2025-11-01,2027-10-31,90,EU,CloudHost EU,EU

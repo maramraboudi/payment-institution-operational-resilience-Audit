@@ -1,0 +1,94 @@
+[
+  {
+    "incident_id": "SYN-INC-001",
+    "critical_function": "instant_payments",
+    "impact_tolerance_minutes": 2,
+    "duration_minutes": 3,
+    "impacted_clients": 350,
+    "transaction_volume_pct": 2.5,
+    "countries_affected": 1,
+    "financial_impact_eur": 12000,
+    "data_confidentiality_impact": false,
+    "data_integrity_impact": false,
+    "classification": "potentially_major",
+    "criteria_signals": [
+      "critical-function impact tolerance breached"
+    ],
+    "human_confirmation_required": true,
+    "regulatory_notification_required": "to be confirmed by incident owner",
+    "notification_template": {
+      "incident_id": "SYN-INC-001",
+      "initial_detection_time_utc": "[complete]",
+      "affected_services_and_functions": "instant_payments",
+      "classification_and_reason": "potentially_major: critical-function impact tolerance breached",
+      "customers_and_geographies_affected": "[complete]",
+      "business_and_data_impact": "[complete]",
+      "containment_and_recovery_actions": "[complete]",
+      "next_update_time_utc": "[complete]",
+      "regulatory_reporting_decision_and_owner": "[complete]"
+    }
+  },
+  {
+    "incident_id": "SYN-INC-002",
+    "critical_function": "card_authorization",
+    "impact_tolerance_minutes": 15,
+    "duration_minutes": 75,
+    "impacted_clients": 12000,
+    "transaction_volume_pct": 18,
+    "countries_affected": 3,
+    "financial_impact_eur": 250000,
+    "data_confidentiality_impact": false,
+    "data_integrity_impact": false,
+    "classification": "potentially_major",
+    "criteria_signals": [
+      "client threshold reached",
+      "duration threshold reached",
+      "transaction volume threshold reached",
+      "geographic spread threshold reached",
+      "financial impact threshold reached",
+      "critical-function impact tolerance breached"
+    ],
+    "human_confirmation_required": true,
+    "regulatory_notification_required": "to be confirmed by incident owner",
+    "notification_template": {
+      "incident_id": "SYN-INC-002",
+      "initial_detection_time_utc": "[complete]",
+      "affected_services_and_functions": "card_authorization",
+      "classification_and_reason": "potentially_major: client threshold reached, duration threshold reached, transaction volume threshold reached, geographic spread threshold reached, financial impact threshold reached, critical-function impact tolerance breached",
+      "customers_and_geographies_affected": "[complete]",
+      "business_and_data_impact": "[complete]",
+      "containment_and_recovery_actions": "[complete]",
+      "next_update_time_utc": "[complete]",
+      "regulatory_reporting_decision_and_owner": "[complete]"
+    }
+  },
+  {
+    "incident_id": "SYN-INC-003",
+    "critical_function": "merchant_portal",
+    "impact_tolerance_minutes": 480,
+    "duration_minutes": 20,
+    "impacted_clients": 90,
+    "transaction_volume_pct": 0,
+    "countries_affected": 1,
+    "financial_impact_eur": 200,
+    "data_confidentiality_impact": true,
+    "data_integrity_impact": false,
+    "classification": "potentially_major",
+    "criteria_signals": [
+      "confidentiality or integrity impact reported"
+    ],
+    "human_confirmation_required": true,
+    "regulatory_notification_required": "to be confirmed by incident owner",
+    "notification_template": {
+      "incident_id": "SYN-INC-003",
+      "initial_detection_time_utc": "[complete]",
+      "affected_services_and_functions": "merchant_portal",
+      "classification_and_reason": "potentially_major: confidentiality or integrity impact reported",
+      "customers_and_geographies_affected": "[complete]",
+      "business_and_data_impact": "[complete]",
+      "containment_and_recovery_actions": "[complete]",
+      "next_update_time_utc": "[complete]",
+      "regulatory_reporting_decision_and_owner": "[complete]"
+    }
+  }
+]

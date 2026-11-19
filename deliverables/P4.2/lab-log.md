@@ -1,0 +1,18 @@
+# P4.2 technical lab log
+
+**Date:** 2026-11-19 · **Environment:** Windows worktree; Python 3.14.4; synthetic data only.
+
+| Run | Command / action | Recorded result | Boundary |
+|---|---|---|---|
+| Register load | `python audit\tools\p4_2_lab.py init-register --csv audit\tools\data\third_party_register.csv --db deliverables\P4.2\evidence\third-party-register.sqlite` | PASS: 8 synthetic provider-service dependencies loaded into SQLite | Fictitious data only |
+| Concentration analysis | `python audit\tools\p4_2_lab.py analyze-register --db deliverables\P4.2\evidence\third-party-register.sqlite --tolerances audit\tools\data\impact_tolerances.json --out deliverables\P4.2\evidence\concentration-analysis.csv` | PASS: 5 service/function groups analyzed; four critical groups flagged; portal remains unflagged because it is marked important and within its draft tolerance | Screening indicators, not regulatory thresholds |
+| Incident cases | `python audit\tools\p4_2_lab.py classify-incidents --input audit\tools\data\incident_cases.json --thresholds audit\tools\data\incident_thresholds.json --out deliverables\P4.2\evidence\incident-classifications.json` | PASS: 3 synthetic cases classified as `potentially_major`; each requires human confirmation and has a notification template | Training thresholds only; no regulatory filing |
+| Two-node failover | `python audit\tools\p4_2_lab.py demo-failover --tolerance-seconds 5 --out deliverables\P4.2\evidence\two-node-failover.json` | PASS: request moved from node-a to node-b in 1,008.133 ms, below the 5 s demo threshold on this run | Loopback only; not Hyperswitch or MedPay; timing is environment-specific |
+| Unit tests | `python -m unittest discover -s audit\tests -v` | PASS: 11 tests after adding the API coverage; rerun after adjusting local failover probe timeouts | Tests cover register validation, classifications, local failover, API health, analysis, incidents, summary, providers, CSV export and unknown routes |
+| Board slide deck | `python audit\tools\build_board_briefing.py` | 11-slide PowerPoint draft generated | Uses optional `python-pptx`; team must review and rehearse |
+| Paginated report | `python audit\tools\build_report_pdf.py` | PDF draft generated with a contents page, section headings and page numbers | Uses optional `reportlab` and local Arial fonts; review before submission |
+| Flask API and Pandas analysis | `python -m unittest discover -s audit\tests -v` | PASS: API tests cover health, synthetic register analysis, incident cases, summary, provider register, CSV export, and unknown routes | Uses pandas for the returned analysis frames and summaries |
+| Streamlit dashboard | `streamlit run audit\tools\streamlit_app.py` | In Docker, Streamlit health endpoint returned `ok` and the dashboard root served HTTP 200 | Container-internal check; host-side browser could not reach the published port in this environment; no uploads or edits |
+| Docker Compose | `docker compose -f audit\tools\docker-compose.yml up -d --build` | PASS: both images built; API container became healthy; services were stopped after verification | Compose declares dashboard at `127.0.0.1:8501` on an internal-only service network. The host port probe failed in this environment despite the configured binding. Build requires registry/package access; no production integrations |
+
+The report timestamp and results are reproducible only in the sense that the same synthetic inputs and code can be rerun. A measured failover time is environment-specific. The existing upstream source-review log in `audit/tool-results.md` is a separate historical run and is not evidence from this lab.
