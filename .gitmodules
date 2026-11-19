@@ -1,0 +1,9 @@
+[submodule "app/hyperswitch"]
+	path = app/hyperswitch
+	url = https://github.com/juspay/hyperswitch.git
+	shallow = true
+
+[submodule "app/hyperswitch-control-center"]
+	path = app/hyperswitch-control-center
+	url = https://github.com/juspay/hyperswitch-control-center.git
+	shallow = true
