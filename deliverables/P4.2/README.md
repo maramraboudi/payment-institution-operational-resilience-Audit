@@ -1,5 +1,7 @@
 # P4.2 deliverable pack
 
+Use [REPORT_WRITING_GUIDE.md](REPORT_WRITING_GUIDE.md) to prepare the final report and [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) to locate or cite any checked-in artifact. The sections below explain what is included and how to reproduce it.
+
 This pack addresses the supplied terms of reference for the fictitious MedPay payment institution. All thresholds, providers, contracts, volumes, and results are explicitly illustrative; they are not evidence about a real institution or the pinned Hyperswitch source.
 
 ## Deliverables
