@@ -7,6 +7,9 @@ This index separates source material, analysis documents, synthetic evidence and
 | Artifact | Purpose | Report use |
 |---|---|---|
 | `main-report.md` | Editable final report source | Executive summary, D1-D4, technical lab, limitations and references |
+| `P4.2-academic-report.docx` | Formatted academic report | Editable Word document; update the TOC field after opening |
+| `P4.2-academic-report.tex` | Full LaTeX report source/template | XeLaTeX source; compile twice to populate contents and figure/table lists |
+| `figures/` | Cropped cover logos and generated report figures | Reproducible visual assets, including the supplied cover reference |
 | `P4.2-final-report-draft.pdf` | Generated paginated PDF draft | Distribution/layout review; regenerate after Markdown changes |
 | `board-briefing.md` | Board briefing narrative | Board narrative and decision framing |
 | `board-briefing.pptx` | Generated 11-slide PowerPoint draft | Presentation rehearsal and visual review |
@@ -54,6 +57,8 @@ This index separates source material, analysis documents, synthetic evidence and
 | `../../audit/tests/test_p4_2_api.py` | Flask API, export and synthetic boundary tests |
 | `../../audit/tools/build_report_pdf.py` | Rebuild the PDF draft |
 | `../../audit/tools/build_board_briefing.py` | Rebuild the PowerPoint draft |
+| `../../audit/tools/build_academic_report.py` | Rebuild the DOCX, LaTeX source and report figures |
+| `../../audit/tools/requirements-docs.txt` | DOCX and figure-generation dependencies |
 
 ## Reproducible command sequence
 

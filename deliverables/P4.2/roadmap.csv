@@ -2,12 +2,12 @@ ID,Priority,Action,Owner,Start month,End month,Dependency,Exit evidence
 R-01,Critical,Appoint executive sponsor and service owners; approve resilience governance,Board / CRO,1,1,None,Approved charter; named accountable owners; committee cadence
 R-02,Critical,Confirm EU legal-entity scope and applicable DORA/RTS/ITS obligations,Compliance / Legal,1,2,R-01,Documented entity scope and obligation inventory
 R-03,Critical,Complete BIA and validate critical/important functions and impact tolerances,COO / service owners,1,2,R-01,Approved function inventory, BIA, impact tolerances and measures
-R-04,High,Map assets/data/processes/sites/people and direct/fourth-party dependencies,CIO / service owners,2,3,R-03,Reviewed dependency maps and accountable owners
+R-04,High,"Map assets/data/processes/sites/people and direct/fourth-party dependencies",CIO / service owners,2,3,R-03,Reviewed dependency maps and accountable owners
 R-05,Critical,Build and reconcile DORA third-party register of information,Procurement / ICT risk,2,4,R-02; R-04,Reconciled register with evidence of completeness and quality checks
-R-06,Critical,Assess concentration, substitutability and exit strategies for critical suppliers,Third-party risk / COO,3,5,R-05,Approved risk assessments, alternate options and tested exit plans
+R-06,Critical,"Assess concentration, substitutability and exit strategies for critical suppliers",Third-party risk / COO,3,5,R-05,"Approved risk assessments, alternate options and tested exit plans"
 R-07,High,Review/renegotiate critical ICT service contracts against DORA requirements,Legal / Procurement,3,8,R-02; R-05,Contract gap log closed or formally accepted with remediation dates
-R-08,Critical,Establish incident classification, escalation, reporting and communications workflow,Incident owner / Compliance,3,5,R-02; R-03,Approved procedures; tabletop evidence; clear notification decision owner
-R-09,Critical,Align ICT recovery, backups and BC plans to approved impact tolerances,CIO / BCP lead,4,7,R-03; R-04,Runbooks; backup/restore evidence; recovery measures within tolerance
-R-10,High,Run risk-based recovery, failover, restore and capacity exercises,COO / CIO,6,9,R-08; R-09,Recorded tests, measured outcomes, remediation and retest evidence
+R-08,Critical,"Establish incident classification, escalation, reporting and communications workflow",Incident owner / Compliance,3,5,R-02; R-03,Approved procedures; tabletop evidence; clear notification decision owner
+R-09,Critical,"Align ICT recovery, backups and BC plans to approved impact tolerances",CIO / BCP lead,4,7,R-03; R-04,Runbooks; backup/restore evidence; recovery measures within tolerance
+R-10,High,"Run risk-based recovery, failover, restore and capacity exercises",COO / CIO,6,9,R-08; R-09,"Recorded tests, measured outcomes, remediation and retest evidence"
 R-11,High,Perform independent framework and evidence assurance,Internal audit,10,11,R-05; R-07; R-08; R-10,Assurance report and tracked actions
-R-12,High,Board review, residual-risk decisions and next-year continuous-improvement plan,Board / CRO,12,12,R-11,Minutes, approved risk decisions and next-year resilience plan
+R-12,High,"Board review, residual-risk decisions and next-year continuous-improvement plan",Board / CRO,12,12,R-11,"Minutes, approved risk decisions and next-year resilience plan"

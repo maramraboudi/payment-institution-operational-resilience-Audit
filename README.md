@@ -6,6 +6,7 @@ For a concise route through the material while preparing the final written or pr
 
 - [P4.2 report-writing guide](deliverables/P4.2/REPORT_WRITING_GUIDE.md) - section-by-section drafting plan, evidence map, claims checklist, and submission gates.
 - [P4.2 evidence index](deliverables/P4.2/EVIDENCE_INDEX.md) - inventory of every source, assumption, procedure, result, artifact, and limitation.
+- [Academic report (DOCX)](deliverables/P4.2/P4.2-academic-report.docx) and [LaTeX source/template](deliverables/P4.2/P4.2-academic-report.tex) - structured chapters, tables, figures, references, and a cover adapted from the supplied image.
 
 ## Deliverable map
 

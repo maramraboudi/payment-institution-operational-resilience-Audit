@@ -17,6 +17,8 @@
 | Limitations and completion gates | `main-report.md` section 8; `assumptions-log.csv` | Explicit not-evidenced items and manual gates | Keep unresolved items visible; do not convert them into verified conclusions |
 | References | `main-report.md` section 9 | Regulations and standards named by the brief | Add accessed publication details, editions and the exact source URLs used |
 
+The formatted [academic report DOCX](P4.2-academic-report.docx) and [LaTeX source/template](P4.2-academic-report.tex) are generated from the editable Markdown using `audit/tools/build_academic_report.py`. The Word document includes the supplied-reference-style cover, five generated figures, tables, abstract, chapters, references, and evidence appendices. Refresh the DOCX table of contents in Word; compile the LaTeX source twice with XeLaTeX to populate its contents and lists.
+
 ## Evidence rules for writing
 
 1. **Use "not evidenced" instead of "absent"** unless a real MedPay owner confirms that a control or record does not exist.
@@ -45,6 +47,8 @@ Reuse these existing artifacts or export their data into the final document:
 - `evidence/incident-classifications.json` - synthetic incident scenarios and confirmation gates.
 - `evidence/two-node-failover.json` - synthetic localhost timing result.
 - `P4.2-final-report-draft.pdf` - draft paginated PDF for layout review.
+- `P4.2-academic-report.docx` - formatted, editable Word report.
+- `P4.2-academic-report.tex` - full LaTeX source/template for reproducible typesetting.
 - `board-briefing.pptx` - draft 11-slide board briefing.
 - `board-briefing.md` - slide-by-slide narrative and speaking intent.
 
@@ -59,6 +63,7 @@ Reuse these existing artifacts or export their data into the final document:
 - [ ] Re-run the lab commands and update `lab-log.md` with the exact date and environment.
 - [ ] Re-run the unit suite, Docker Compose config check and dashboard/API health checks.
 - [ ] Rebuild the PDF and PowerPoint from the final Markdown/storyboard after copy changes.
+- [ ] Rebuild the DOCX and LaTeX source; update Word fields and compile the LaTeX source twice.
 - [ ] Proofread cross-references, numbering, page breaks, slide layout and accessibility.
 - [ ] Obtain approval before real institution testing, supplier contact, regulatory filing or learning-platform submission.
 

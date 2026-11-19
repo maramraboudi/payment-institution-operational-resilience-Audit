@@ -2,6 +2,21 @@
 
 Use [REPORT_WRITING_GUIDE.md](REPORT_WRITING_GUIDE.md) to prepare the final report and [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) to locate or cite any checked-in artifact. The sections below explain what is included and how to reproduce it.
 
+The formatted [academic report DOCX](P4.2-academic-report.docx) and editable [LaTeX source/template](P4.2-academic-report.tex) are generated from `main-report.md` by `audit/tools/build_academic_report.py`. The cover layout follows the supplied reference image, including the two cropped logos; the title and course/case labels are adapted to the MedPay operational-resilience project. The reference image is retained at `figures/cover-reference.png` for reproducibility. Update the Word table of contents when opening the DOCX. For LaTeX, compile twice with XeLaTeX from this directory so the contents and figure/table lists populate:
+
+```powershell
+# From the repository root
+python audit\tools\build_academic_report.py
+
+# Then compile from the report directory
+Push-Location deliverables\P4.2
+xelatex P4.2-academic-report.tex
+xelatex P4.2-academic-report.tex
+Pop-Location
+```
+
+The generator dependencies are listed in `audit/tools/requirements-docs.txt`. The LaTeX source expects XeLaTeX and the Cambria font; LaTeX compilation was not part of the current generation run.
+
 This pack addresses the supplied terms of reference for the fictitious MedPay payment institution. All thresholds, providers, contracts, volumes, and results are explicitly illustrative; they are not evidence about a real institution or the pinned Hyperswitch source.
 
 ## Deliverables
