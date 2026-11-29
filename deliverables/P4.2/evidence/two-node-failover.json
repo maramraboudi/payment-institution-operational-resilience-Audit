@@ -7,19 +7,53 @@
     "accepted": true,
     "test_id": "SYNTHETIC-001"
   },
-  "injected_failure": "node-a stopped",
+  "failure_injection": {
+    "node": "node-a",
+    "action": "server shutdown",
+    "duration_ms": 504.961
+  },
+  "failure_detection_ms": 758.453,
+  "failover_initiation_delay_ms": 0.001,
+  "health_probe_timeout_seconds": 0.25,
   "recovery_request": {
     "node": "node-b",
     "accepted": true,
     "test_id": "SYNTHETIC-002"
   },
-  "recovery_time_ms": 1008.133,
+  "request_attempts": [
+    {
+      "test_id": "SYNTHETIC-001",
+      "node": "node-a",
+      "outcome": "accepted",
+      "elapsed_ms": 39.669
+    },
+    {
+      "test_id": "SYNTHETIC-002",
+      "node": "node-a",
+      "outcome": "skipped_after_failure_detection",
+      "elapsed_ms": 0.007
+    },
+    {
+      "test_id": "SYNTHETIC-002",
+      "node": "node-b",
+      "outcome": "accepted",
+      "elapsed_ms": 4.694
+    }
+  ],
+  "requests_accepted": 2,
+  "request_outcomes": {
+    "initial_request_id_matches": true,
+    "recovery_request_id_matches": true
+  },
+  "recovery_time_ms": 763.16,
+  "downtime_ms": 763.16,
+  "rpo": "not measured; demo has no durable or independently replicated state",
   "impact_tolerance_seconds": 5.0,
   "within_demo_tolerance": true,
   "result": "PASS",
   "limitations": [
-    "in-memory mock nodes; no durable transaction state",
-    "no load, persistence, duplicate submission, or real payment processing",
+    "in-memory mock nodes; no durable transaction state or measured data loss",
+    "no load, duplicate/idempotency test, or real payment processing",
     "demo tolerance is an illustrative test threshold, not an approved MedPay target"
   ]
 }

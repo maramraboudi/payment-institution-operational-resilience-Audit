@@ -11,6 +11,9 @@ COPY audit/tools/requirements.txt ./requirements.txt
 RUN python -m pip install --no-cache-dir -r requirements.txt \
     && useradd --uid 10001 --create-home app
 
+RUN mkdir -p /tmp/p42-data \
+    && chown app:app /tmp/p42-data
+
 COPY audit/tools/api.py audit/tools/p4_2_lab.py audit/tools/streamlit_app.py ./
 COPY audit/tools/data/ ./data/
 

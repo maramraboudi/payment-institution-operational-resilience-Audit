@@ -56,7 +56,8 @@ SLIDES = [
     ], "Map evidence to outcomes; do not rely on labels alone."),
     ("Third-party lifecycle and concentration", [
         "Screen criticality before procurement; assess fourth parties and substitutability.",
-        "Maintain a reconciled register and monitor service and contract changes.",
+        "Maintain lifecycle, due-diligence, findings, monitoring and exit-owner data.",
+        "The synthetic lab supports CRUD, search and CSV import/export; official RoI format is not implemented.",
         "Synthetic lab flags HSM, network, fraud-scoring and settlement dependencies for review.",
         "Obtain actual supplier, contract, architecture and scheme evidence before adopting findings.",
     ], "Prioritize dependencies that can outlast an approved function tolerance."),
@@ -67,10 +68,12 @@ SLIDES = [
         "Current design is conceptual; no actual provider or alternate was supplied.",
     ], "No live migration or supplier action is authorized by this case study."),
     ("Technical evidence: limits matter", [
-        "Python/SQLite register analysis and three synthetic incident cases executed.",
-        "Pandas-backed Flask API and read-only Streamlit dashboard, packaged with Docker Compose.",
-        "Localhost two-node mock moved a request to node B below its five-second demo threshold.",
+        "Persistent Python/SQLite register with CRUD, validation, search and CSV import/export.",
+        "Pandas-backed Flask API and local Streamlit register dashboard, packaged with Docker Compose.",
+        "Incident results are training triage, not a DORA classification or notification decision.",
+        "Localhost mock measures failure detection and recovery below a five-second demo threshold.",
         "No live payment flow, production code, database recovery, throughput or regulatory filing tested.",
+        "RPO/data-loss behavior is not measured; mock nodes have no durable replicated state.",
     ], "A mock failover is not proof of end-to-end operational resilience."),
     ("12-month delivery and governance", [
         "Board/CRO sponsor; COO service owners; CIO/CISO, procurement, compliance and audit roles.",
@@ -137,7 +140,7 @@ def main():
                 marker.line.fill.background()
                 add_text(slide, bullet, Inches(1.38), bullet_y,
                          Inches(10.4), Inches(0.48), 18, WHITE, False)
-            add_text(slide, "Draft for academic review  •  19 November 2026",
+            add_text(slide, "Draft for academic review  •  29 November 2026",
                      Inches(0.75), Inches(6.6), Inches(10), Inches(0.35), 12,
                      RGBColor(202, 221, 231), False)
         else:

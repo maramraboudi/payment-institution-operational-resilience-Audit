@@ -1,6 +1,6 @@
-critical_function,service,provider_count,top_provider,top_provider_share_pct,hhi_0_to_10000,impact_tolerance_hours,max_substitutability_hours,critical_dependency_flag,flags
-card_authorization,Fraud scoring,2,CloudScore Europe,65.0,5450.0,0.25,24.0,True,substitutability time exceeds impact tolerance; exit strategy missing or untested
-card_authorization,Key management,2,MedCrypt HSM Services,85.0,7450.0,0.25,72.0,True,single-provider concentration >= 80%; substitutability time exceeds impact tolerance; exit strategy missing or untested
-clearing_settlement,Clearing and settlement,1,ClearSettle Services,100.0,10000.0,4,96.0,True,single-provider concentration >= 80%; substitutability time exceeds impact tolerance; exit strategy missing or untested
-instant_payments,Payment network,2,InstantRoute Networks,92.0,8528.0,0.0333,48.0,True,single-provider concentration >= 80%; substitutability time exceeds impact tolerance; exit strategy missing or untested
-merchant_portal,Merchant portal,1,MerchantCloud Portal,100.0,10000.0,8,24.0,False,none
+critical_function,service,provider_count,top_provider,top_provider_share_pct,transaction_share_total_pct,share_validation,hhi_0_to_10000,hhi_validation,impact_tolerance_hours,max_substitutability_hours,critical_dependency_flag,flags
+card_authorization,Fraud scoring,2,CloudScore Europe,65.0,100.0,balanced,5450.0,valid,0.25,24.0,True,substitutability time exceeds impact tolerance; exit strategy missing or untested
+card_authorization,Key management,2,MedCrypt HSM Services,85.0,100.0,balanced,7450.0,valid,0.25,72.0,True,single-provider concentration >= 80%; substitutability time exceeds impact tolerance; exit strategy missing or untested
+clearing_settlement,Clearing and settlement,1,ClearSettle Services,100.0,100.0,balanced,10000.0,valid,4,96.0,True,single-provider concentration >= 80%; substitutability time exceeds impact tolerance; exit strategy missing or untested
+instant_payments,Payment network,2,InstantRoute Networks,92.0,100.0,balanced,8528.0,valid,0.0333,48.0,True,single-provider concentration >= 80%; substitutability time exceeds impact tolerance; exit strategy missing or untested
+merchant_portal,Merchant portal,1,MerchantCloud Portal,100.0,100.0,balanced,10000.0,valid,8,24.0,False,none

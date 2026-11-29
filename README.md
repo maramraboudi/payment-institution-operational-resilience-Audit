@@ -6,6 +6,7 @@ For a concise route through the material while preparing the final written or pr
 
 - [P4.2 report-writing guide](deliverables/P4.2/REPORT_WRITING_GUIDE.md) - section-by-section drafting plan, evidence map, claims checklist, and submission gates.
 - [P4.2 evidence index](deliverables/P4.2/EVIDENCE_INDEX.md) - inventory of every source, assumption, procedure, result, artifact, and limitation.
+- [P4.2 requirement-to-evidence matrix](deliverables/P4.2/DELIVERABLE_TRACEABILITY.md) - completion status, proof links, and remaining manual gates.
 - [Academic report (DOCX)](deliverables/P4.2/P4.2-academic-report.docx) and [LaTeX source/template](deliverables/P4.2/P4.2-academic-report.tex) - structured chapters, tables, figures, references, and a cover adapted from the supplied image.
 
 ## Deliverable map
@@ -18,7 +19,7 @@ For a concise route through the material while preparing the final written or pr
 
 Reproduction commands and manual completion gates are in `deliverables/P4.2/README.md`. The local failover demo binds only to `127.0.0.1`; no live service or external network is tested.
 
-The optional dashboard uses Pandas for analysis, a Flask API, and a read-only Streamlit interface. Run it locally or with the loopback-only, internal-network Docker Compose setup documented in the deliverable pack.
+The optional dashboard uses Pandas for analysis, a Flask API, and a local Streamlit interface with synthetic-register CRUD, search, CSV import, and export. Run it locally or with the loopback-only, internal-network Docker Compose setup documented in the deliverable pack. The full DORA register-of-information template is not implemented; do not treat these records as a regulatory submission.
 
 ## Separate upstream source review
 
