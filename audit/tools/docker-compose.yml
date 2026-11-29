@@ -7,6 +7,8 @@ services:
     environment:
       P42_CONTAINER: "1"
       P42_DATA_DIR: /tmp/p42-data
+    volumes:
+      - p42-data:/tmp/p42-data
     expose:
       - "5000"
     healthcheck:
@@ -46,3 +48,6 @@ services:
 networks:
   lab:
     internal: true
+
+volumes:
+  p42-data:

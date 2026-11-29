@@ -1,6 +1,6 @@
 # P4.2 — Operational resilience framework for a payment institution
 
-**MedPay case study · Version 1.0 · 19 November 2026 · Draft for academic review**
+**MedPay case study · Version 1.1 · 29 November 2026 · Draft for academic review**
 
 > **Use limitation:** MedPay and all operational details in this report are fictitious. Values and maturity judgments are transparent working assumptions, not facts about an operating payment institution. This is an academic framework, not a legal opinion, DORA compliance attestation, certification, or production test.
 
@@ -22,7 +22,7 @@ MedPay is described in the brief as a payment institution processing card and in
 
 This framework sets draft customer- and market-oriented impact tolerances for four functions; assesses the five DORA pillars using an evidence-aware maturity scale; maps relevant DORA articles to ISO 22301 and ISO/IEC 27001 clauses/controls; defines an ICT supplier lifecycle with a critical-provider exit strategy; and proposes governance and a 12-month delivery sequence.
 
-**Highest priority:** establish ownership and evidence for the critical/important function inventory, validate the impact tolerances and recovery capabilities, complete DORA third-party register/contract work, exercise incident classification/reporting, and test recovery against approved tolerances. The repository's synthetic tool run demonstrates only register arithmetic, a threshold-based incident triage example, and a localhost two-node mock failover. It does not test MedPay or Hyperswitch.
+**Highest priority:** establish ownership and evidence for the critical/important function inventory, validate the impact tolerances and recovery capabilities, complete DORA third-party register/contract work, exercise incident classification/reporting, and test recovery against approved tolerances. The synthetic lab now supports persistent register CRUD, CSV import/export, search and screening; it also runs a training-only incident triage and a measured localhost two-node failover. It does not test MedPay or Hyperswitch.
 
 ## 2. Scope, method, and assumptions
 
@@ -104,18 +104,18 @@ ISO/IEC 27001 Annex A control references above are identifiers only, not copied 
 
 The [lifecycle procedure](operations/ict-third-party-lifecycle.md) defines intake and criticality screening; due diligence and concentration assessment; approval and contracting; onboarding and register-of-information updates; ongoing service, incident and subcontractor monitoring; renewal/reassessment; and exit/transition. Risk ownership remains with MedPay even when a service is outsourced.
 
-The synthetic register includes supplier identity, service, supported function, criticality, transaction share, substitutability estimate, exit-plan status, contract reference/start/expiry/notice period, jurisdiction, subprocessor, and data location. A real register must include all fields required by the applicable DORA register-of-information ITS, be reconciled to procurement, architecture and finance records, and be made available to authorities when required.
+The synthetic register includes provider and service identity, supported function, criticality, transaction share, substitutability estimate, exit-plan status and owner, contract reference/dates/notice period, jurisdiction, subprocessor, data location, data types/classification, service owner, due-diligence and monitoring status, illustrative risk scores, findings/remediation, evidence references, audit-rights status, and subcontracting status. These extra fields make the case useful for lifecycle tracking but do **not** make it a complete DORA register of information. The official register templates and identifiers under Implementing Regulation (EU) 2024/2956 have not been implemented. A real register must use the current required schema, be reconciled to procurement, architecture and finance records, and be made available to authorities when required.
 
-The SQLite source-of-record register is loaded from synthetic CSV. The Flask API uses pandas DataFrames to aggregate and return the analysis, provider records, summary metrics, and CSV export. The Streamlit UI consumes that local API and presents a read-only comparison. Docker Compose packages the dashboard and API into separate services on an internal network; only the dashboard port is published to the local machine. This lab stack is not intended for public or production deployment.
+The SQLite register is seeded idempotently from synthetic CSV, so subsequent starts do not overwrite local edits. The Flask API uses Pandas DataFrames for analysis and offers validated create/read/update/delete, search/filter, and full-register CSV import/export. The Streamlit UI consumes the local API and supports those workflows. Docker Compose keeps the API on an internal network and publishes only the dashboard to loopback; a named local volume retains the database between container restarts. This lab stack is not intended for public or production deployment.
 
 The lab calculates per service/function:
 
 - provider count and largest provider's synthetic transaction share;
 - Herfindahl-Hirschman Index (HHI) from percentage shares squared (range 0–10,000);
 - maximum estimated substitutability time compared with the draft function tolerance; and
-- an explicit flag for critical-service concentration at ≥80%, substitutability beyond tolerance, or missing/untested exit strategy.
+- an explicit flag for critical-service concentration at ≥80%, substitutability beyond tolerance, missing/untested exit strategy, or unbalanced share data.
 
-These are screening indicators, not DORA-prescribed scoring thresholds. An HHI is not a substitute for assessing common ownership, shared infrastructure, geography, fourth parties, or correlated failure.
+These are screening indicators, not DORA-prescribed scoring thresholds. Share imbalance is retained in the editable register and flagged for review rather than silently presented as balanced. An HHI is not a substitute for assessing common ownership, shared infrastructure, geography, fourth parties, or correlated failure.
 
 ### 5.2 Due diligence and contract baseline
 
@@ -182,37 +182,38 @@ Dependencies and risk rank are captured in the roadmap CSV. Prioritize any immin
 
 ### 7.1 Register and concentration analysis
 
-The SQLite register is populated from fictitious data and analyzed by service/function. The run flags synthetic critical dependencies where top share is at least 80%, estimated substitutability is longer than the draft impact tolerance, or exit strategy evidence is missing/untested. Full per-service HHI and flags are in [concentration-analysis.csv](evidence/concentration-analysis.csv); the source rows are in the tools data folder.
+The SQLite register is populated from fictitious data and analyzed by service/function. The run flags synthetic critical dependencies where top share is at least 80%, estimated substitutability is longer than the draft impact tolerance, exit strategy evidence is missing/untested, or recorded shares are unbalanced. The baseline contains eight provider-service dependencies across five service/function groups; four critical groups are flagged. Full per-service HHI and flags are in [concentration-analysis.csv](evidence/concentration-analysis.csv); the source rows are in the tools data folder.
 
 ### 7.2 Incident classification tool
 
-The CLI applies the published-in-this-project synthetic thresholds (clients, duration, volume, geography, financial impact) and critical-function impact-tolerance breach. It returns "potentially_major" or "non_major_monitor", rationale, and a notification template. All cases require human confirmation. The output explicitly does not decide whether a regulator notification is legally required; the institution must apply current DORA classification/reporting rules and competent-authority instructions.
+The CLI validates the case inputs, then applies project-defined synthetic thresholds (clients, duration, volume, geography, financial impact) and critical-function impact-tolerance breach to produce `training_priority_review` or `training_monitor`. These are **not** DORA major/non-major classifications and are not intended to reproduce the criteria in Delegated Regulation (EU) 2024/1772. The output records the triggering signals, requires human confirmation, and leaves regulatory classification and notification obligations undetermined. The institution must apply current DORA criteria, reporting timelines, official templates, and competent-authority instructions.
 
-Three synthetic cases cover a critical-function tolerance breach, multiple impact thresholds, and a confidentiality-impact signal. Results and generated templates: [incident-classifications.json](evidence/incident-classifications.json). Test definitions: [incident_cases.json](../../audit/tools/data/incident_cases.json). The Flask API exposes the same cases to the dashboard. No upload or write controls are available.
+Three synthetic cases cover a critical-function tolerance breach, multiple project thresholds, and a confidentiality-impact signal. The current training screen returns `training_priority_review` for all three; this outcome is not a DORA classification. Results and generated templates: [incident-classifications.json](evidence/incident-classifications.json). Test definitions: [incident_cases.json](../../audit/tools/data/incident_cases.json). The Flask API exposes the same cases to the dashboard. The lab does not accept or transmit regulator notifications.
 
 ### 7.3 Two-node demo service
 
-The local Python demo starts two mock HTTP nodes bound only to loopback, submits one synthetic request to node A, stops A, and submits a second request through the health-check router to node B. It records observed local failover time and compares it with a five-second **demo-only** threshold. The captured measurement is in [two-node-failover.json](evidence/two-node-failover.json); the [lab log](lab-log.md) records execution environment and limits.
+The local Python demo starts two mock HTTP nodes bound only to loopback, submits a synthetic request to node A, stops A, measures failure-detection and failover timing, records skipped/accepted route attempts, and submits a second request through the router to node B. In the recorded sample, failure detection took 758.453 ms and recovery took 763.160 ms against a five-second **demo-only** threshold. The captured measurements are in [two-node-failover.json](evidence/two-node-failover.json); the [lab log](lab-log.md) records execution environment and limits.
 
-This proves only that the tiny mock demonstrates node selection/failover. It has no durable state, database, production code, external processor, realistic load, or approved MedPay tolerance. It cannot establish end-to-end payment correctness, data-loss behavior, RTO/RPO, or DORA compliance.
+This proves only that the tiny mock demonstrates node selection/failover and request correlation. It has no durable or independently replicated state; RPO and data-loss behavior are explicitly **not measured**. It has no database, production code, external processor, realistic load, or approved MedPay tolerance. It cannot establish end-to-end payment correctness, RTO/RPO, or DORA compliance.
 
 ## 8. Evidence, limitations, and completion gates
 
-**Available in this repository:** case-based report and mapping; assumptions; supplier lifecycle and illustrative exit strategy; prioritised roadmap; 11-slide briefing draft; synthetic SQLite register and concentration output; threshold-based incident tool/cases/output; localhost failover result; Pandas-backed Flask API; read-only Streamlit dashboard; Docker Compose definition and API unit tests.
+**Available in this repository:** case-based report and mapping; assumptions; supplier lifecycle and illustrative exit strategy; prioritised roadmap; 11-slide briefing draft; synthetic SQLite register and concentration output; validated register CRUD/search/import/export; training-only incident tool/cases/output; measured localhost failover result; Pandas-backed Flask API; editable Streamlit dashboard; Docker Compose definition and expanded unit tests; requirement-to-artifact traceability matrix.
 
-**Not established:** actual MedPay operations, legal-entity/supervisory scope, real impact tolerances, current contracts and register-of-information completeness, control operation or ISO certification scope, live payment behavior, recovery-point/data integrity, supplier transitions, load/capacity, formal DORA incident reporting, TLPT applicability, information-sharing participation, or lecturer review.
+**Not established:** actual MedPay operations, legal-entity/supervisory scope, real impact tolerances, current contracts and official register-of-information completeness, control operation or ISO certification scope, live payment behavior, recovery-point/data integrity, supplier transitions, load/capacity, formal DORA incident reporting, TLPT applicability, information-sharing participation, or lecturer review. The original `TDR_P4.2_Operational_resilience_payment_institution.doc` was not present in the checkout at this completion pass; the traceability matrix therefore records deliverable-level mapping and cannot assert a line-by-line comparison to that missing source file.
 
 The manual gates in [deliverable README](README.md#manual-completion-gates) are required before academic submission or real-world reliance. No production service, third-party network, external account, actual customer data, or learning platform was accessed.
 
 ## 9. References
 
 1. European Parliament and Council, **Regulation (EU) 2022/2554 on digital operational resilience for the financial sector (DORA)**, Official Journal / EUR-Lex: <https://eur-lex.europa.eu/eli/reg/2022/2554/oj>. Applies from 17 January 2025 (Article 64).
-2. European Commission, **Delegated Regulation (EU) 2024/1772** supplementing DORA with criteria for classification of ICT-related incidents and significant cyber threats: <https://eur-lex.europa.eu/eli/reg_del/2024/1772/oj>.
-3. European Commission, **Delegated Regulation (EU) 2024/1773** on the policy for contractual arrangements on ICT services supporting critical or important functions: <https://eur-lex.europa.eu/eli/reg_del/2024/1773/oj>.
-4. European Supervisory Authorities, DORA policy products and technical standards: <https://www.eba.europa.eu/regulation-and-policy/digital-operational-resilience-act>.
-5. ISO, **ISO 22301:2019**, Security and resilience — Business continuity management systems — Requirements. Official catalogue: <https://www.iso.org/standard/75106.html>.
-6. ISO, **ISO/IEC 27001:2022**, Information security management systems — Requirements. Official catalogue: <https://www.iso.org/standard/27001>.
-7. ISO, **ISO/TS 22318:2021**, Security and resilience — Business continuity management systems — Guidelines for supply chain continuity. Official catalogue: <https://www.iso.org/search.html?q=ISO%2FTS%2022318%3A2021>.
-8. Project terms of reference: *P4.2 — Operational resilience framework for a payment institution*, supplied with this task, 8 November 2026.
+2. European Commission, **Delegated Regulation (EU) 2024/1772**, criteria for the classification of ICT-related incidents and significant cyber threats and materiality thresholds: <https://eur-lex.europa.eu/eli/reg_del/2024/1772/oj/eng>.
+3. European Commission, **Delegated Regulation (EU) 2024/1773**, policy on contractual arrangements for ICT services supporting critical or important functions: <https://eur-lex.europa.eu/eli/reg_del/2024/1773/oj/eng>.
+4. European Commission, **Delegated Regulation (EU) 2024/1774**, regulatory technical standards on ICT risk-management tools, methods, processes and policies: <https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj/eng>.
+5. European Commission, **Implementing Regulation (EU) 2024/2956**, standard templates for the DORA register of information: <https://eur-lex.europa.eu/eli/reg_impl/2024/2956/oj/eng>.
+6. ISO, **ISO 22301:2019**, Security and resilience — Business continuity management systems — Requirements. Official catalogue: <https://www.iso.org/standard/75106.html>.
+7. ISO, **ISO/IEC 27001:2022**, Information security management systems — Requirements. Official catalogue: <https://www.iso.org/standard/27001>.
+8. ISO, **ISO/TS 22318:2021**, Security and resilience — Business continuity management systems — Guidelines for supply chain continuity. Official catalogue: <https://www.iso.org/search.html?q=ISO%2FTS%2022318%3A2021>.
+9. Project terms of reference: `TDR_P4.2_Operational_resilience_payment_institution.doc`, identified in prior project context but absent from this checkout; its exact contents were not re-verified in this pass.
 
 ISO publications are copyright-protected; this report uses clause/control identifiers and original summaries only, not reproduced standard text.

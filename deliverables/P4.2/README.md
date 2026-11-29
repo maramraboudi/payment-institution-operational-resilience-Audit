@@ -1,6 +1,6 @@
 # P4.2 deliverable pack
 
-Use [REPORT_WRITING_GUIDE.md](REPORT_WRITING_GUIDE.md) to prepare the final report and [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) to locate or cite any checked-in artifact. The sections below explain what is included and how to reproduce it.
+Use [REPORT_WRITING_GUIDE.md](REPORT_WRITING_GUIDE.md) to prepare the final report, [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) to locate or cite any checked-in artifact, and [DELIVERABLE_TRACEABILITY.md](DELIVERABLE_TRACEABILITY.md) for requirement status and evidence boundaries. The sections below explain what is included and how to reproduce it.
 
 The formatted [academic report DOCX](P4.2-academic-report.docx) and editable [LaTeX source/template](P4.2-academic-report.tex) are generated from `main-report.md` by `audit/tools/build_academic_report.py`. The cover layout follows the supplied reference image, including the two cropped logos; the title and course/case labels are adapted to the MedPay operational-resilience project. The reference image is retained at `figures/cover-reference.png` for reproducibility. Update the Word table of contents when opening the DOCX. For LaTeX, compile twice with XeLaTeX from this directory so the contents and figure/table lists populate:
 
@@ -17,7 +17,7 @@ Pop-Location
 
 The generator dependencies are listed in `audit/tools/requirements-docs.txt`. The LaTeX source expects XeLaTeX and the Cambria font; LaTeX compilation was not part of the current generation run.
 
-This pack addresses the supplied terms of reference for the fictitious MedPay payment institution. All thresholds, providers, contracts, volumes, and results are explicitly illustrative; they are not evidence about a real institution or the pinned Hyperswitch source.
+This pack addresses the P4.2 case materials for the fictitious MedPay payment institution. All thresholds, providers, contracts, volumes, and results are explicitly illustrative; they are not evidence about a real institution or the pinned Hyperswitch source. The named source file `TDR_P4.2_Operational_resilience_payment_institution.doc` was not present in the checkout during this completion pass, so exact line-by-line source traceability remains pending.
 
 ## Deliverables
 
@@ -29,7 +29,7 @@ This pack addresses the supplied terms of reference for the fictitious MedPay pa
 | D4 — Governance and 12-month roadmap | [Main report, section 6](main-report.md#6-d4-governance-and-12-month-roadmap), [Gantt chart](roadmap-gantt.svg), [roadmap.csv](roadmap.csv) |
 | Paginated report | [PDF draft](P4.2-final-report-draft.pdf) with generated contents and page numbers |
 | D5 — Board briefing, 10–12 slides | [11-slide PowerPoint](board-briefing.pptx) and [storyboard](board-briefing.md) |
-| DT — Technical deliverable | [Lab CLI](../../audit/tools/p4_2_lab.py), [Pandas-backed Flask API](../../audit/tools/api.py), [read-only Streamlit dashboard](../../audit/tools/streamlit_app.py), [Docker Compose](../../audit/tools/docker-compose.yml), [test cases](../../audit/tools/data/), [recorded outputs](evidence/), [lab log](lab-log.md) |
+| DT — Technical deliverable | [Lab CLI](../../audit/tools/p4_2_lab.py), [Pandas-backed Flask API](../../audit/tools/api.py), [editable synthetic-register Streamlit dashboard](../../audit/tools/streamlit_app.py), [Docker Compose](../../audit/tools/docker-compose.yml), [test cases](../../audit/tools/data/), [recorded outputs](evidence/), [lab log](lab-log.md) |
 
 The Markdown report is the editable source; the generated PDF draft has a contents page, numbered sections and pages, and a readable Arial font. The PowerPoint is a draft slide deck and still needs team review and rehearsal.
 
@@ -50,7 +50,7 @@ The checked-in PowerPoint was built with `python audit\tools\build_board_briefin
 
 ## Local API and dashboard
 
-The dashboard uses Pandas-backed analysis served by Flask. It displays the checked-in synthetic register and incident scenarios read-only; there are no upload or edit controls.
+The dashboard uses Pandas-backed analysis served by Flask. Its register supports local CRUD, search/filter, full-register CSV import/export, and persistent SQLite storage. It operates only on fictional data; do not enter real provider, personal, payment, contract, or incident information. The API binds to loopback by default. In Docker, only the dashboard is published on loopback and API traffic remains on an internal network.
 
 Create a short-path Python environment (this avoids Windows long-path limits when installing Streamlit's bundled templates) and install the dashboard dependencies:
 
@@ -82,7 +82,7 @@ Docker builds the Python image and installs the listed dependencies. Once runnin
 docker compose -f audit\tools\docker-compose.yml up --build
 ```
 
-Open `http://127.0.0.1:8501`; stop and remove the lab containers with:
+Open `http://127.0.0.1:8501`; the API health check and dashboard are expected to run on the internal network. In this worktree runtime, the Streamlit app returned HTTP 200 from inside its container, but the host-side connection to the published loopback port failed. Host-browser reachability therefore remains environment-dependent. Stop and remove the lab containers with:
 
 ```powershell
 docker compose -f audit\tools\docker-compose.yml down
@@ -90,7 +90,7 @@ docker compose -f audit\tools\docker-compose.yml down
 
 Image and package installation during the build require registry access; the running lab itself does not call external services.
 
-The synthetic lab exercises use only fictitious input. The Python failover demonstration binds its mock HTTP servers to `127.0.0.1`; Docker exposes only the dashboard on the local host and keeps container traffic on an internal network. None of these tools contacts Hyperswitch, a payment processor, or a real supplier. Do not treat any mock result as a Hyperswitch, DORA, or production-resilience test.
+The synthetic lab exercises use only fictitious input. The Python failover demonstration binds its mock HTTP servers to `127.0.0.1`; Docker exposes only the dashboard on the local host and keeps container traffic on an internal network. A named Compose volume persists the SQLite register across container restarts. None of these tools contacts Hyperswitch, a payment processor, or a real supplier. Incident thresholds are training assumptions and do not implement DORA major-incident classification. The failover demo has no durable or independently replicated state, so RPO/data-loss behavior is not measured. Do not treat any mock result as a Hyperswitch, DORA, or production-resilience test.
 
 ## Manual completion gates
 

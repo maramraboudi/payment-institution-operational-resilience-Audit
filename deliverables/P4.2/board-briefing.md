@@ -46,7 +46,8 @@
 ## Slide 7 — Third-party lifecycle and concentration
 
 - Screen criticality before procurement; assess fourth parties and substitutability
-- Maintain reconciled register and monitor service/contract changes
+- Maintain a structured register with due diligence, findings/remediation, monitoring, evidence and exit-owner fields; monitor service/contract changes
+- Local lab supports CRUD, search and CSV import/export; official DORA register-of-information template remains out of scope
 - Synthetic lab shows concentrated HSM/network/settlement dependencies requiring owner review
 - Obtain contract, supplier, architecture and scheme evidence before adopting findings
 
@@ -59,11 +60,13 @@
 
 ## Slide 9 — Technical evidence: what it proves and does not
 
-- Python/SQLite register analysis and synthetic incident classification run
-- Pandas-backed Flask API and read-only Streamlit dashboard, packaged with Docker Compose
-- Localhost two-node mock demonstrates node failover under a five-second demo threshold
-- Unit tests exercise validations and mock behavior
+- Persistent Python/SQLite register with CRUD, validation, search and CSV import/export
+- Pandas-backed Flask API and local Streamlit register dashboard, packaged with Docker Compose
+- Training-only incident triage keeps regulatory classification and notification decisions human-gated
+- Localhost two-node mock measures failure detection and recovery under a five-second demo threshold
+- Unit tests exercise persistence, validation, API import/export, classification boundaries and failover behavior
 - No live payment flow, production code, database recovery, throughput or regulatory filing tested
+- RPO/data-loss behavior is not measured because the mock has no durable or independently replicated state
 
 ## Slide 10 — 12-month delivery and governance
 

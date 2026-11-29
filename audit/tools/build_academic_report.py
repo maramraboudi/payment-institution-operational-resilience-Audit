@@ -183,12 +183,12 @@ def build_figures():
     ax.set_ylim(0, 4.3)
     ax.axis("off")
     _box(ax, (0.25, 2.55), 2.0, 1.0, "Synthetic CSV + JSON\nfixtures", "#f7f9fb")
-    _box(ax, (2.95, 2.55), 2.0, 1.0, "SQLite register +\nPandas analysis", "#e7f2f4")
-    _box(ax, (5.65, 2.55), 1.8, 1.0, "Flask local\nread API", "#e7f2f4")
-    _box(ax, (8.1, 2.55), 2.0, 1.0, "Streamlit\nread-only view", "#f8eee9")
+    _box(ax, (2.95, 2.55), 2.0, 1.0, "Persistent SQLite register\n+ Pandas analysis", "#e7f2f4")
+    _box(ax, (5.65, 2.55), 1.8, 1.0, "Flask local\nCRUD API", "#e7f2f4")
+    _box(ax, (8.1, 2.55), 2.0, 1.0, "Streamlit\nregister desk", "#f8eee9")
     for start, end in ((2.25, 2.95), (4.95, 5.65), (7.45, 8.1)):
         _arrow(ax, (start, 3.05), (end, 3.05))
-    _box(ax, (1.3, 0.6), 3.1, 0.9, "Python unit tests\n11 tests passed", "#f1f5f8")
+    _box(ax, (1.3, 0.6), 3.1, 0.9, "Expanded Python unit tests\nAPI + lab behavior", "#f1f5f8")
     _box(ax, (6.1, 0.6), 3.1, 0.9, "Separate localhost mock\n(two-node failover)", "#fff4df", edge=CORAL)
     ax.text(
         5.25,
@@ -512,7 +512,7 @@ def add_cover(doc):
     _set_run_font(p.add_run("Academic Year: 2026–2027"), size=9, color=MUTED)
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    _set_run_font(p.add_run("Draft for academic review · 19 November 2026"), size=8.5, color=MUTED)
+    _set_run_font(p.add_run("Draft for academic review · 29 November 2026"), size=8.5, color=MUTED)
 
 
 def _add_rule(paragraph):
@@ -562,14 +562,16 @@ def add_content_section(doc):
         "maps DORA obligations to reusable ISO 22301 and ISO/IEC 27001 evidence, defines an "
         "ICT third-party lifecycle and conceptual exit strategy, and presents governance and "
         "a 12-month implementation roadmap. A synthetic technical lab exercises provider "
-        "concentration screening, incident triage, a Flask API, a read-only Streamlit dashboard, "
-        "and a two-node localhost failover mock packaged with Docker Compose. The report uses "
+        "concentration screening, persistent register CRUD and CSV exchange, a Flask API, an "
+        "editable Streamlit dashboard, training-only incident triage, and a measured two-node "
+        "localhost failover mock packaged with Docker Compose. The report uses "
         "an evidence-aware method: where the case materials do not establish control operation, "
         "the finding is recorded as not evidenced rather than absent. All provider records, "
         "thresholds, incidents, and measurements are illustrative. No live MedPay, Hyperswitch, "
         "supplier, payment, regulatory, or production environment was tested. The resulting "
         "framework is a structured academic proposal, not a legal opinion, DORA attestation, "
-        "or proof of operational effectiveness."
+        "or proof of operational effectiveness. The named source TDR was not present in the "
+        "checkout, so exact line-by-line specification traceability remains pending."
     )
     p = doc.add_paragraph(abstract)
     p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -925,12 +927,12 @@ Ministry of Higher Education and Scientific Research\\[4pt]
 \vfill
 \begin{center}
 Academic Year: 2026--2027\\[4pt]
-\small Draft for academic review \textbullet\ 19 November 2026
+\small Draft for academic review \textbullet\ 29 November 2026
 \end{center}
 \end{titlepage}
 \frontmatter
 \chapter*{Abstract}
-This academic case study develops an operational-resilience framework for MedPay, a fictional payment institution, in the context of the Digital Operational Resilience Act (DORA). It proposes impact tolerances for four critical or important functions, maps DORA obligations to reusable ISO 22301 and ISO/IEC 27001 evidence, defines an ICT third-party lifecycle and conceptual exit strategy, and presents governance and a 12-month implementation roadmap. A synthetic technical lab exercises provider concentration screening, incident triage, a Flask API, a read-only Streamlit dashboard, and a two-node localhost failover mock packaged with Docker Compose. The report uses an evidence-aware method: where the case materials do not establish control operation, the finding is recorded as not evidenced rather than absent. All provider records, thresholds, incidents, and measurements are illustrative. No live MedPay, Hyperswitch, supplier, payment, regulatory, or production environment was tested. The resulting framework is a structured academic proposal, not a legal opinion, DORA attestation, or proof of operational effectiveness.
+This academic case study develops an operational-resilience framework for MedPay, a fictional payment institution, in the context of the Digital Operational Resilience Act (DORA). It proposes impact tolerances for four critical or important functions, maps DORA obligations to reusable ISO 22301 and ISO/IEC 27001 evidence, defines an ICT third-party lifecycle and conceptual exit strategy, and presents governance and a 12-month implementation roadmap. A synthetic technical lab exercises provider concentration screening, persistent register CRUD and CSV exchange, a Flask API, an editable Streamlit dashboard, training-only incident triage, and a measured two-node localhost failover mock packaged with Docker Compose. The report uses an evidence-aware method: where the case materials do not establish control operation, the finding is recorded as not evidenced rather than absent. All provider records, thresholds, incidents, and measurements are illustrative. No live MedPay, Hyperswitch, supplier, payment, regulatory, or production environment was tested. The resulting framework is a structured academic proposal, not a legal opinion, DORA attestation, or proof of operational effectiveness. The named source TDR was not present in the checkout, so exact line-by-line specification traceability remains pending.
 
 \noindent\textbf{Keywords:} DORA; operational resilience; payment institution; ICT third-party risk; impact tolerance; synthetic lab
 \tableofcontents
