@@ -196,6 +196,16 @@ The local Python demo starts two mock HTTP nodes bound only to loopback, submits
 
 This proves only that the tiny mock demonstrates node selection/failover and request correlation. It has no durable or independently replicated state; RPO and data-loss behavior are explicitly **not measured**. It has no database, production code, external processor, realistic load, or approved MedPay tolerance. It cannot establish end-to-end payment correctness, RTO/RPO, or DORA compliance.
 
+### 7.4 Illustrative upstream interface screenshots
+
+The following screenshots are committed Playwright visual-test baselines from the pinned upstream Control Center source reviewed separately in this repository. They are included to illustrate the shape of the payment-operations interface only. They are not fresh captures, do not show the MedPay lab, and do not evidence backend connectivity, payment processing, control operation, or resilience. The payment values and records shown are synthetic test data. Provenance and source revision are documented in [the screenshot evidence note](../../audit/evidence/screenshots/README.md).
+
+![Upstream Control Center homepage visual-test baseline](figures/control-center-homepage-upstream-baseline.png)
+
+![Upstream Control Center payment operations visual-test baseline](figures/control-center-payments-upstream-baseline.png)
+
+![Upstream Control Center payment detail visual-test baseline](figures/control-center-payment-detail-upstream-baseline.png)
+
 ## 8. Evidence, limitations, and completion gates
 
 **Available in this repository:** case-based report and mapping; assumptions; supplier lifecycle and illustrative exit strategy; prioritised roadmap; 11-slide briefing draft; synthetic SQLite register and concentration output; validated register CRUD/search/import/export; training-only incident tool/cases/output; measured localhost failover result; Pandas-backed Flask API; editable Streamlit dashboard; Docker Compose definition and expanded unit tests; requirement-to-artifact traceability matrix.

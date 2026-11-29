@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import re
 from pathlib import Path
+from shutil import copyfile
 
 import matplotlib
 
@@ -54,6 +55,9 @@ FIGURE_FILES = {
     "lifecycle": "p42-third-party-lifecycle.png",
     "roadmap": "p42-roadmap-gantt.png",
     "lab": "p42-lab-architecture.png",
+    "control_center_home": "control-center-homepage-upstream-baseline.png",
+    "control_center_payments": "control-center-payments-upstream-baseline.png",
+    "control_center_payment_detail": "control-center-payment-detail-upstream-baseline.png",
 }
 
 FIGURE_CAPTIONS = {
@@ -62,6 +66,9 @@ FIGURE_CAPTIONS = {
     "lifecycle": "ICT third-party service lifecycle",
     "roadmap": "Proposed 12-month resilience delivery roadmap",
     "lab": "Synthetic technical lab architecture and boundaries",
+    "control_center_home": "Upstream Control Center homepage visual-test baseline; not a MedPay interface",
+    "control_center_payments": "Upstream Control Center payment-operations visual-test baseline; synthetic test record",
+    "control_center_payment_detail": "Upstream Control Center payment-detail visual-test baseline; synthetic test record",
 }
 
 TABLE_TITLES = [
@@ -108,6 +115,14 @@ def _arrow(ax, start, end, color=TEAL):
 
 def build_figures():
     FIGURES.mkdir(parents=True, exist_ok=True)
+    screenshot_dir = ROOT / "audit" / "evidence" / "screenshots"
+    screenshots = {
+        "control_center_home": "control-center-homepage-v2-upstream-playwright.png",
+        "control_center_payments": "control-center-payments-upstream-playwright.png",
+        "control_center_payment_detail": "control-center-payment-detail-upstream-playwright.png",
+    }
+    for key, filename in screenshots.items():
+        copyfile(screenshot_dir / filename, FIGURES / FIGURE_FILES[key])
 
     fig, ax = plt.subplots(figsize=(11, 4.4))
     ax.set_xlim(0, 11)
@@ -590,7 +605,11 @@ def add_content_section(doc):
     _add_field(p, 'TOC \\o "1-3" \\h \\z \\u', "Right-click and update the table of contents in Word")
     doc.add_page_break()
     doc.add_heading("List of Figures", level=1)
-    for i, key in enumerate(("assessment", "dependencies", "lifecycle", "roadmap", "lab"), start=1):
+    figure_order = (
+        "assessment", "dependencies", "lifecycle", "roadmap", "lab",
+        "control_center_home", "control_center_payments", "control_center_payment_detail",
+    )
+    for i, key in enumerate(figure_order, start=1):
         doc.add_paragraph(f"Figure {i}. {FIGURE_CAPTIONS[key]}", style="List Bullet")
     doc.add_heading("List of Tables", level=1)
     for i, title in enumerate(TABLE_TITLES, start=1):
@@ -727,6 +746,19 @@ def _latex_figure(key, number):
     )
 
 
+def _markdown_figure_key(line):
+    match = re.search(r"!\[([^\]]*)\]\(([^)]+)\)", line)
+    if not match:
+        return None
+    target = Path(match.group(2)).name
+    if target == "roadmap-gantt.svg":
+        return "roadmap"
+    return next(
+        (key for key, filename in FIGURE_FILES.items() if filename == target),
+        None,
+    )
+
+
 def _latex_table(rows, caption):
     if not rows:
         return ""
@@ -825,9 +857,10 @@ The next work should be performed by authorized owners: confirm legal-entity sco
             skip_until = i - 1
             continue
         if stripped.startswith("!["):
-            if "roadmap-gantt.svg" in stripped:
+            figure_key = _markdown_figure_key(stripped)
+            if figure_key:
                 figure_no += 1
-                body.append(_latex_figure("roadmap", figure_no))
+                body.append(_latex_figure(figure_key, figure_no))
             continue
         if stripped.startswith(">"):
             quote = " ".join(part.strip().lstrip(">").strip() for part in [stripped])
@@ -1064,9 +1097,10 @@ def build_docx():
             skip_until = i - 1
             continue
         if stripped.startswith("!["):
-            if "roadmap-gantt.svg" in stripped:
+            figure_key = _markdown_figure_key(stripped)
+            if figure_key:
                 figure_no += 1
-                _add_figure_docx(doc, "roadmap", figure_no)
+                _add_figure_docx(doc, figure_key, figure_no)
             continue
         if stripped.startswith(">"):
             p = doc.add_paragraph()

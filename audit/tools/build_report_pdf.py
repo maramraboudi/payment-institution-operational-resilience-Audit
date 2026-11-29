@@ -18,6 +18,7 @@ from reportlab.platypus import (
     BaseDocTemplate,
     Flowable,
     Frame,
+    Image as ReportImage,
     LongTable,
     PageBreak,
     PageTemplate,
@@ -37,6 +38,27 @@ TEAL = colors.HexColor("#167d8d")
 CORAL = colors.HexColor("#c65a43")
 PALE = colors.HexColor("#edf2f6")
 MUTED = colors.HexColor("#52657a")
+FIGURES = ROOT / "deliverables" / "P4.2" / "figures"
+FIGURE_FILES = {
+    "assessment": "p42-assessment-model.png",
+    "dependencies": "p42-function-dependencies.png",
+    "lifecycle": "p42-third-party-lifecycle.png",
+    "roadmap": "p42-roadmap-gantt.png",
+    "lab": "p42-lab-architecture.png",
+    "control-center-home": "control-center-homepage-upstream-baseline.png",
+    "control-center-payments": "control-center-payments-upstream-baseline.png",
+    "control-center-payment-detail": "control-center-payment-detail-upstream-baseline.png",
+}
+FIGURE_CAPTIONS = {
+    "assessment": "P4.2 assessment method and evidence boundary",
+    "dependencies": "Illustrative critical-function dependency view",
+    "lifecycle": "ICT third-party service lifecycle",
+    "roadmap": "Proposed 12-month resilience delivery roadmap",
+    "lab": "Synthetic technical lab architecture and boundaries",
+    "control-center-home": "Upstream Control Center homepage visual-test baseline; not a MedPay interface",
+    "control-center-payments": "Upstream Control Center payment-operations visual-test baseline; synthetic test record",
+    "control-center-payment-detail": "Upstream Control Center payment-detail visual-test baseline; synthetic test record",
+}
 PDF_PUNCTUATION = str.maketrans({
     "–": "-",
     "—": "-",
@@ -309,8 +331,29 @@ def render_story() -> list[Flowable]:
     story.extend([toc, PageBreak()])
 
     index = 0
+    figure_no = 0
+    table_no = 0
     in_code = False
     skip_markdown_contents = False
+
+    def append_figure(key: str) -> None:
+        nonlocal figure_no
+        figure_no += 1
+        image = ReportImage(
+            str(FIGURES / FIGURE_FILES[key]),
+            width=page_width,
+            height=105 * mm,
+            kind="proportional",
+        )
+        image.hAlign = "CENTER"
+        story.append(image)
+        story.append(
+            Paragraph(
+                f"Figure {figure_no}. {inline_markup(FIGURE_CAPTIONS[key])}",
+                styles["Caption"],
+            )
+        )
+
     while index < len(lines):
         line = lines[index]
         stripped = line.strip()
@@ -333,6 +376,12 @@ def render_story() -> list[Flowable]:
                 skip_markdown_contents = False
             style = styles["Title"] if level == 1 else styles["Heading1"] if level == 2 else styles["Heading2"] if level == 3 else styles["Heading3"]
             story.append(Paragraph(inline_markup(heading), style))
+            if level == 2 and heading == "2. Scope, method, and assumptions":
+                append_figure("assessment")
+            elif level == 2 and heading == "7. Technical lab results":
+                append_figure("lab")
+            elif level == 3 and heading.startswith("5.1 Lifecycle and register"):
+                append_figure("lifecycle")
             index += 1
             continue
         if skip_markdown_contents:
@@ -348,14 +397,21 @@ def render_story() -> list[Flowable]:
             if table:
                 story.append(table)
                 story.append(Spacer(1, 2 * mm))
+                table_no += 1
+                if table_no == 2:
+                    append_figure("dependencies")
             continue
 
         if stripped.startswith("!["):
-            match = re.search(r"\]\(([^)]+)\)", stripped)
-            if match and match.group(1).endswith("roadmap-gantt.svg"):
-                story.append(make_roadmap_chart())
-            else:
-                story.append(Paragraph(inline_markup(stripped), styles["Small"]))
+            match = re.search(r"!\[([^\]]*)\]\(([^)]+)\)", stripped)
+            if match:
+                target = Path(match.group(2)).name
+                key = "roadmap" if target == "roadmap-gantt.svg" else next(
+                    (name for name, filename in FIGURE_FILES.items() if filename == target),
+                    None,
+                )
+                if key:
+                    append_figure(key)
             index += 1
             continue
 
