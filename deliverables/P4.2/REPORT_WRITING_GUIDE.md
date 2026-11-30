@@ -19,7 +19,7 @@ For the completion state and evidence mapping, start with [DELIVERABLE_TRACEABIL
 | Limitations and completion gates | `main-report.md` section 8; `assumptions-log.csv` | Explicit not-evidenced items and manual gates | Keep unresolved items visible; do not convert them into verified conclusions |
 | References | `main-report.md` section 9 | Regulations and standards named by the brief | Add accessed publication details, editions and the exact source URLs used |
 
-The formatted [academic report DOCX](P4.2-academic-report.docx) and [LaTeX source/template](P4.2-academic-report.tex) are generated from the editable Markdown using `audit/tools/build_academic_report.py`. The Word document includes the supplied-reference-style cover, five generated figures, tables, abstract, chapters, references, and evidence appendices. Refresh the DOCX table of contents in Word; compile the LaTeX source twice with XeLaTeX to populate its contents and lists.
+The formatted [academic report DOCX](P4.2-academic-report.docx) and [LaTeX source/template](P4.2-academic-report.tex) are generated from the editable Markdown using `audit/tools/build_academic_report.py`. The Word document includes the supplied-reference-style cover, five generated figures, three upstream UI screenshots, tables, abstract, chapters, references, and evidence appendices. The screenshots are pinned Playwright visual-test baselines, not fresh captures or evidence of MedPay behavior; see the [provenance note](../../audit/evidence/screenshots/README.md). Refresh the DOCX table of contents in Word; compile the LaTeX source twice with XeLaTeX to populate its contents and lists.
 
 ## Evidence rules for writing
 

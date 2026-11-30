@@ -406,6 +406,29 @@ The local Python demo starts two mock HTTP nodes bound only to loopback, submits
 This proves only that the tiny mock demonstrates node selection/failover and request correlation. It has no durable or independently replicated state; RPO and data-loss behavior are explicitly \textbf{not measured}. It has no database, production code, external processor, realistic load, or approved MedPay tolerance. It cannot establish end-to-end payment correctness, RTO/RPO, or DORA compliance.
 
 
+\section{Illustrative upstream interface screenshots}
+
+The following screenshots are committed Playwright visual-test baselines from the pinned upstream Control Center source reviewed separately in this repository. They are included to illustrate the shape of the payment-operations interface only. They are not fresh captures, do not show the MedPay lab, and do not evidence backend connectivity, payment processing, control operation, or resilience. The payment values and records shown are synthetic test data. Provenance and source revision are documented in the screenshot evidence note.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/control-center-homepage-upstream-baseline.png}
+\caption{Upstream Control Center homepage visual-test baseline; not a MedPay interface}\label{fig:control_center_home}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/control-center-payments-upstream-baseline.png}
+\caption{Upstream Control Center payment-operations visual-test baseline; synthetic test record}\label{fig:control_center_payments}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/control-center-payment-detail-upstream-baseline.png}
+\caption{Upstream Control Center payment-detail visual-test baseline; synthetic test record}\label{fig:control_center_payment_detail}
+\end{figure}
+
 \chapter{Discussion, Limitations and Completion Gates}
 
 \paragraph{Available in this repository:** case-based report and mapping; assumptions; supplier lifecycle and illustrative exit strategy; prioritised roadmap; 11-slide briefing draft; synthetic SQLite register and concentration output; validated register CRUD/search/import/export; training-only incident tool/cases/output; measured localhost failover result; Pandas-backed Flask API; editable Streamlit dashboard; Docker Compose definition and expanded unit tests; requirement-to-artifact traceability matrix.}
